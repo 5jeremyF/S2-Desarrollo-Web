@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepStyle — Tienda de Zapatos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon">👟</span>
+        <span class="logo-text">StepStyle</span>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio"   class="nav-link">Inicio</a>
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#pedido"   class="nav-link">Mi Pedido</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Nueva Colección 2025</p>
+        <h1 class="hero-title">
+          Cada paso cuenta.<br />
+          <span class="hero-title-accent">Elige el tuyo.</span>
+        </h1>
+        <p class="hero-desc">
+          Diseños exclusivos que combinan estilo, comodidad y durabilidad.
+          Envío gratis en pedidos mayores a $50.
+        </p>
+        <a href="#pedido" class="btn btn-primary">Ver catálogo →</a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-shoe-card">
+          <div class="shoe-emoji">👟</div>
+          <p class="shoe-tag">Más vendido</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalogo" id="catalogo">
+      <div class="container">
+        <h2 class="section-title">Nuestros Modelos</h2>
+        <p class="section-subtitle">Escoge entre más de 30 estilos disponibles</p>
+
+        <div class="product-grid">
+
+          <article class="product-card">
+            <div class="product-emoji">👟</div>
+            <h3 class="product-name">Runner Pro X</h3>
+            <p class="product-cat">Running</p>
+            <p class="product-price">$89.99</p>
+            <button class="btn btn-outline" onclick="seleccionarProducto('Runner Pro X', '89.99')">
+              Seleccionar
+            </button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-emoji">👠</div>
+            <h3 class="product-name">Classic Heel</h3>
+            <p class="product-cat">Formal</p>
+            <p class="product-price">$119.99</p>
+            <button class="btn btn-outline" onclick="seleccionarProducto('Classic Heel', '119.99')">
+              Seleccionar
+            </button>
+          </article>
+
+          <article class="product-card featured">
+            <span class="badge">🔥 Popular</span>
+            <div class="product-emoji">🥾</div>
+            <h3 class="product-name">Urban Boot</h3>
+            <p class="product-cat">Casual</p>
+            <p class="product-price">$74.99</p>
+            <button class="btn btn-outline" onclick="seleccionarProducto('Urban Boot', '74.99')">
+              Seleccionar
+            </button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-emoji">👞</div>
+            <h3 class="product-name">Oxford Slim</h3>
+            <p class="product-cat">Elegante</p>
+            <p class="product-price">$99.99</p>
+            <button class="btn btn-outline" onclick="seleccionarProducto('Oxford Slim', '99.99')">
+              Seleccionar
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section form-section" id="pedido">
+      <div class="container">
+        <h2 class="section-title">Realizar Pedido</h2>
+        <p class="section-subtitle">Completa el formulario y recibe tu pedido en 3-5 días hábiles</p>
+
+        <div class="selected-product" id="selectedProduct" style="display:none;">
+          <p>🛒 Producto seleccionado: <strong id="selectedName"></strong> — $<strong id="selectedPrice"></strong></p>
+        </div>
+
+        <form id="orderForm" action="#" method="post" class="order-form" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo <span class="req">*</span></label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" autocomplete="name" />
+              <span class="error-msg" id="error-nombre"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo electrónico <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="juan@correo.com" autocomplete="email" />
+              <span class="error-msg" id="error-email"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="telefono">Teléfono <span class="req">*</span></label>
+              <input type="tel" id="telefono" name="telefono" placeholder="0991234567" autocomplete="tel" />
+              <span class="error-msg" id="error-telefono"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="talla">Talla (EU) <span class="req">*</span></label>
+              <input type="number" id="talla" name="talla" placeholder="38" min="34" max="48" />
+              <span class="error-msg" id="error-talla"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Color preferido <span class="req">*</span></label>
+            <div class="radio-group" role="radiogroup" aria-label="Color del zapato">
+              <label class="radio-label">
+                <input type="radio" name="color" value="negro" />
+                <span class="radio-btn">⚫ Negro</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="color" value="blanco" />
+                <span class="radio-btn">⚪ Blanco</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="color" value="cafe" />
+                <span class="radio-btn">🟤 Café</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="color" value="azul" />
+                <span class="radio-btn">🔵 Azul</span>
+              </label>
+            </div>
+            <span class="error-msg" id="error-color"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="envio">Tipo de envío <span class="req">*</span></label>
+            <select id="envio" name="envio">
+              <option value="">-- Elige una opción --</option>
+              <option value="estandar">Estándar (5 días) — Gratis</option>
+              <option value="express">Express (2 días) — $5.99</option>
+              <option value="mismo-dia">Mismo día — $12.99</option>
+            </select>
+            <span class="error-msg" id="error-envio"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="direccion">Dirección de entrega <span class="req">*</span></label>
+            <textarea id="direccion" name="direccion" rows="3" placeholder="Calle, número, ciudad, provincia..."></textarea>
+            <span class="error-msg" id="error-direccion"></span>
+          </div>
+
+          <div class="form-checks">
+            <label class="check-label">
+              <input type="checkbox" id="terminos" name="terminos" />
+              <span>Acepto los <a href="#">términos y condiciones</a> <span class="req">*</span></span>
+            </label>
+            <span class="error-msg" id="error-terminos"></span>
+
+            <label class="check-label">
+              <input type="checkbox" id="newsletter" name="newsletter" />
+              <span>Quiero recibir ofertas y novedades por correo</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+            <span class="btn-text">Confirmar Pedido 🛒</span>
+            <span class="btn-loading" style="display:none;">Procesando…</span>
+          </button>
+
+        </form>
+
+        <div class="success-msg" id="successMsg" style="display:none;">
+          <div class="success-icon">✅</div>
+          <h3>¡Pedido recibido!</h3>
+          <p id="successDetail"></p>
+          <button class="btn btn-outline" onclick="reiniciarFormulario()">Hacer otro pedido</button>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section contacto" id="contacto">
+      <div class="container contacto-inner">
+        <div>
+          <h2 class="section-title" style="text-align:left;">¿Tienes dudas?</h2>
+          <p class="section-subtitle" style="text-align:left; max-width:400px;">
+            Nuestro equipo está disponible de lunes a sábado de 9h a 18h.
+          </p>
+        </div>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <span>📧</span>
+            <p>hola@stepstyle.com</p>
+          </div>
+          <div class="contact-card">
+            <span>📞</span>
+            <p>+593 99 123 4567</p>
+          </div>
+          <div class="contact-card">
+            <span>📍</span>
+            <p>Guayaquil, Ecuador</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-logo">👟 StepStyle</p>
+      <p class="footer-copy">© 2025 StepStyle. Todos los derechos reservados.</p>
+      <div class="footer-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Devoluciones</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+
+</body>
+</html>
